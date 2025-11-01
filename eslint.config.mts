@@ -14,6 +14,7 @@ export default defineConfig([
     extends: ["js/recommended"], 
     languageOptions: { globals: globals.browser },
     rules: {
+      "@typescript-eslint/no-unused-vars": "off",
       "@typescript-eslint/consistent-type-definitions": "off",
       "@typescript-eslint/strict-boolean-expressions": "off"
     }
