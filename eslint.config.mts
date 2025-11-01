@@ -8,7 +8,7 @@ export default defineConfig([
   tseslint.configs.recommended,
   pluginReact.configs.flat.recommended,
   { 
-    ignores: ["node_modules"],
+    ignores: ["node_modules", "coverage"],
     files: ["**/*.{js,mjs,cjs,ts,mts,cts,jsx,tsx}"],
     plugins: { js }, 
     extends: ["js/recommended"], 
