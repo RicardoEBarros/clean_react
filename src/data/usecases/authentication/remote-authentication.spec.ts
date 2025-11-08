@@ -1,13 +1,12 @@
 import { describe, test, expect } from "@jest/globals";
 import { RemoteAuthentication } from "./remote-authentication";
-import { HttpPostClientSpy } from "@/data/test/mock-http-client";
+import { HttpPostClientSpy } from "@/data/test";
 import { mockAccountModel, mockAuthentication } from "@/domain/test/mock-account";
-import { InvalidCredentialError } from "@/domain/errors/invalid-credencials-error";
-import { HttpStatusCode } from "@/data/protocols/http/http-response";
-import { UnexpectedError } from "@/domain/errors/unexpected-error";
+import { InvalidCredentialError, UnexpectedError } from "@/domain/errors";
+import { HttpStatusCode } from "@/data/protocols/http";
+import { AuthenticationParams } from "@/domain/usecases";
+import { AccountModel } from "@/domain/models";
 import faker from "faker"
-import { AuthenticationParams } from "@/domain/usecases/authentication";
-import { AccountModel } from "@/domain/models/account-model";
 
 type SutTypes = {
   sut: RemoteAuthentication
