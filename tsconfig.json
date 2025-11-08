@@ -13,12 +13,16 @@
     "resolveJsonModule": true,
     "isolatedModules": true,
     "noEmit": true,
+    "baseUrl": "src",
     "module": "nodenext",
     "lib": [
       "dom",
       "DOM.Iterable",
       "ESNext"
-    ]
+    ],
+    "paths": {
+      "@/*": ["*"]
+    }
   },
   "include": [
     "src"

@@ -24,7 +24,8 @@ export default defineConfig([
           },
         ],
       "@typescript-eslint/consistent-type-definitions": "off",
-      "@typescript-eslint/strict-boolean-expressions": "off"
+      "@typescript-eslint/strict-boolean-expressions": "off",
+      "@typescript-eslint/no-explicit-any": "off"
     }
   },
 ]);
