@@ -8,10 +8,15 @@ export default defineConfig([
   tseslint.configs.recommended,
   pluginReact.configs.flat.recommended,
   { 
+    settings: {
+      react: {
+        version: "detect"
+      }
+    },
     ignores: ["node_modules", "coverage"],
     files: ["**/*.{js,mjs,cjs,ts,mts,cts,jsx,tsx}"],
     plugins: { js }, 
-    extends: ["js/recommended"], 
+    extends: [ "js/recommended" ], 
     languageOptions: { globals: globals.browser },
     rules: {
         'no-unused-vars': 'off', // Disable the base ESLint rule
