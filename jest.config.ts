@@ -1,7 +1,8 @@
 export default {
   roots: ["<rootDir>/src"],
   collectCoverageFrom: [
-    "<rootDir>/src/**/*.{ts,tsx}"
+    "<rootDir>/src/**/*.{ts,tsx}",
+    "!**/*.d.ts"
   ],
   coverageDirectory: "coverage",
   testEnvironment: "jsdom",
