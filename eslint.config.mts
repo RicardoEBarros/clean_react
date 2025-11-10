@@ -13,7 +13,7 @@ export default defineConfig([
         version: "detect"
       }
     },
-    ignores: ["node_modules", "coverage", "public"],
+    ignores: ["node_modules", "coverage", "public", "webpack.config.js"],
     files: ["**/*.{js,mjs,cjs,ts,mts,cts,jsx,tsx}"],
     plugins: { js }, 
     extends: [ "js/recommended" ], 
