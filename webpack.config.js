@@ -42,13 +42,15 @@ module.exports = {
   ]
   },
   devServer: {
-    contentBase: './public',
-    writeToDisk: true,
+    devMiddleware: {
+      writeToDisk: true,
+      publicPath: './public'
+    },
     historyApiFallback: true
   }, 
   externals: {
     react: 'React',
-    'react-dom': 'ReactDOM'
+    'react-dom': 'ReactDOM',
   },
   plugins: [
     new CleanWebpackPlugin()
