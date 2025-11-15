@@ -18,8 +18,8 @@ export default createContext<StatusProps>({
     isLoading: false,
     email: '',
     password: '',
-    emailError: 'Campo obrigatório',
-    passwordError: 'Campo obrigatório',
+    emailError: '',
+    passwordError: '',
     mainError: ''    
   }
 })
