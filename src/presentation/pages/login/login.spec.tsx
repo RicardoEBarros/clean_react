@@ -1,21 +1,8 @@
 import React from 'react'
 import { cleanup, fireEvent, render, RenderResult } from '@testing-library/react'
 import { describe, test, expect, afterEach } from '@jest/globals'
+import { ValidationSpy } from '@/presentation/test';
 import Login from './login';
-import { Validation } from '@/presentation/protocols/validation';
-
-class ValidationSpy implements Validation {
-  fieldName?: string
-  fieldValue?: any
-  errorMessage: string = ''
-  
-  validate(fieldName: string, fieldValue: any): string {
-    this.fieldName = fieldName
-    this.fieldValue = fieldValue
-    return this.errorMessage
-  }
-  
-} 
 
 type SutTypes = {
   sut: RenderResult
