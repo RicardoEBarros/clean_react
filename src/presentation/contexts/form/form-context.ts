@@ -1,12 +1,12 @@
 import React, { createContext } from 'react'
 
-type StatusProps = {
+export type StatusProps = {
   state: {
     isLoading: boolean
     email: string
     password: string
-    emailError: string
-    passwordError: string
+    emailError: string | null
+    passwordError: string | null
     mainError: string
   },
   setState: React.Dispatch<React.SetStateAction<StatusProps['state']>>

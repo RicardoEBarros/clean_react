@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import Styles from './login-styles.scss'
-import Context from '@/presentation/contexts/form/form-context'
+import Context, { StatusProps } from '@/presentation/contexts/form/form-context'
 import { Footer, Header, Input, FormStatus } from '@/presentation/components'
 import { Validation } from '@/presentation/protocols/validation'
 
@@ -10,7 +10,7 @@ type Props = {
 
 const Login: React.FC<Props> = ({ validation }: Props) => {
 
-  const [state, setState] = useState({
+  const [state, setState] = useState<StatusProps['state']>({
     isLoading: false,
     email: '',
     password: '',
