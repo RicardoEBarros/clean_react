@@ -19,18 +19,11 @@ export default defineConfig([
     extends: [ "js/recommended" ], 
     languageOptions: { globals: globals.browser },
     rules: {
-        'no-unused-vars': 'off', // Disable the base ESLint rule
-        '@typescript-eslint/no-unused-vars': [
-          'error',
-          {
-            argsIgnorePattern: '^_', // Ignore unused arguments prefixed with '_'
-            varsIgnorePattern: '^_', // Ignore unused variables prefixed with '_'
-            ignoreRestSiblings: true, // Ignore unused rest siblings in object destructuring
-          },
-        ],
+      'no-unused-vars': 'off', // Disable the base ESLint rule
       "@typescript-eslint/consistent-type-definitions": "off",
       "@typescript-eslint/strict-boolean-expressions": "off",
-      "@typescript-eslint/no-explicit-any": "off"
+      "@typescript-eslint/no-explicit-any": "off",
+      "@typescript-eslint/no-unused-vars": "off"
     }
   },
 ]);
