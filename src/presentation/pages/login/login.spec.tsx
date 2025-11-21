@@ -1,8 +1,9 @@
 import React from 'react'
 import Login from './login';
 import faker from 'faker'
+import 'jest-localstorage-mock'
 import { cleanup, fireEvent, render, RenderResult, waitFor } from '@testing-library/react'
-import { describe, test, expect, afterEach, jest } from '@jest/globals'
+import { describe, test, expect, afterEach, jest, beforeEach } from '@jest/globals'
 import { AuthenticationSpy, ValidationStub } from '@/presentation/test';
 import { InvalidCredentialError } from '@/domain/errors';
 
@@ -50,6 +51,10 @@ const simulateValidSubmit = (sut: RenderResult, email = faker.internet.email(), 
 }
 
 describe('Login Component', () => {
+
+  beforeEach(() => {
+    localStorage.clear()
+  })
 
   afterEach(cleanup)
 
@@ -138,6 +143,13 @@ describe('Login Component', () => {
     const mainError = sut.getByTestId('main-error')
     expect(mainError.textContent).toBe(error.message)
     expect(errorWrap.childElementCount).toBe(1);
-  })     
+  })       
+
+  test('Should add accessToken to localstorage on success', async () => {
+    const { sut, authenticationSpy } = makeSut()
+    simulateValidSubmit(sut)
+    await waitFor(() => sut.getByTestId('form'))
+    expect(localStorage.setItem).toHaveBeenCalledWith('accessToken', authenticationSpy.account.accessToken)
+  })   
   
 })
