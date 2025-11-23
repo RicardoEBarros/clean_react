@@ -6,6 +6,8 @@ import { cleanup, fireEvent, render, RenderResult, waitFor } from '@testing-libr
 import { describe, test, expect, afterEach, jest, beforeEach } from '@jest/globals'
 import { AuthenticationSpy, ValidationStub } from '@/presentation/test';
 import { InvalidCredentialError } from '@/domain/errors';
+import { Router } from 'react-router-dom';
+import { createMemoryHistory } from 'history'
 
 type SutTypes = {
   sut: RenderResult
@@ -16,11 +18,16 @@ type SutParams = {
   validationError: string | null
 }
 
+const history = createMemoryHistory()
 const makeSut = (params?: SutParams): SutTypes => {
   const validationStub = new ValidationStub()
   const authenticationSpy = new AuthenticationSpy()
   validationStub.errorMessage = params?.validationError || null
-  const sut = render(<Login validation={validationStub} authentication={authenticationSpy} />)
+  const sut = render(
+    <Router history={history}>
+      <Login validation={validationStub} authentication={authenticationSpy} />      
+    </Router>
+  )
   return {
     sut,
     authenticationSpy
@@ -151,5 +158,14 @@ describe('Login Component', () => {
     await waitFor(() => sut.getByTestId('form'))
     expect(localStorage.setItem).toHaveBeenCalledWith('accessToken', authenticationSpy.account.accessToken)
   })   
+
+  test('Should go to signup page', async () => {
+    const { sut } = makeSut()
+    const register = sut.getByTestId('signup')
+    fireEvent.click(register)
+    expect(history.length).toBe(2)
+    expect(history.location.pathname).toBe('/signup')
+
+  })     
   
 })
