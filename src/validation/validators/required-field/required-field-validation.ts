@@ -1,5 +1,5 @@
 import { FieldValidation } from "@/validation/protocols/field-validation";
-import { RequiredFieldError } from "../protocols/errors";
+import { RequiredFieldError } from "@/validation/protocols/errors";
 
 export class RequiredFieldValidation implements FieldValidation {
   constructor(readonly field: string) {}
