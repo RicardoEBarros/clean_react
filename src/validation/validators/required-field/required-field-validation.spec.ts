@@ -1,6 +1,6 @@
 import { describe, test, expect } from '@jest/globals'
 import { RequiredFieldValidation } from '@/validation/validators/required-field/required-field-validation';
-import { RequiredFieldError } from '@/validation/protocols/errors';
+import { RequiredFieldError } from '@/validation/errors';
 import faker from 'faker'
 
 const makeSut = (): RequiredFieldValidation => new RequiredFieldValidation(faker.database.column())
