@@ -1,12 +1,19 @@
 import { HttpPostClient, HttpPostParams, HttpResponse } from "@/data/protocols/http";
-import axios from 'axios'
+import axios, { AxiosResponse } from 'axios'
 
 export class AxiosHttpClient implements HttpPostClient<any, any> {
   async post(params: HttpPostParams<any>): Promise<HttpResponse<any>> {
-    const { status, data } = await axios.post(params.url, params.body)
-    return {
-      statusCode: status,
-      body: data
+    let httpResponse: AxiosResponse<any>
+    try {
+      httpResponse = await axios.post(params.url, params.body)
+    } catch (error: any) {
+      httpResponse = error['response']
     }
+
+    return {
+      body: httpResponse.data,
+      statusCode: httpResponse.status
+    }
+
   }
 }
