@@ -1,13 +1,13 @@
 import React from 'react'
-import Login from './login';
 import faker from 'faker'
 import 'jest-localstorage-mock'
+import { Router } from 'react-router-dom';
+import { createMemoryHistory } from 'history'
 import { cleanup, fireEvent, render, RenderResult, waitFor } from '@testing-library/react'
 import { describe, test, expect, afterEach, jest, beforeEach } from '@jest/globals'
 import { AuthenticationSpy, ValidationStub } from '@/presentation/test';
 import { InvalidCredentialError } from '@/domain/errors';
-import { Router } from 'react-router-dom';
-import { createMemoryHistory } from 'history'
+import { Login } from '@/presentation/pages';
 
 type SutTypes = {
   sut: RenderResult
